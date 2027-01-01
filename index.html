@@ -94,12 +94,12 @@ body.on .hero .w,.in .w{opacity:1;transform:none}
 .hero{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
   padding:clamp(110px,15vh,170px) var(--gutter) clamp(40px,7vh,80px)}
 .hero .inner{position:relative;z-index:2;max-width:1500px}
-.hpanel{position:absolute;z-index:1;top:50%;right:-52px;transform:translateY(-50%);width:min(640px,42vw)}
-.hpanel .hf{height:460px;border:1px solid rgba(226,232,255,.13);border-radius:10px;overflow:hidden;background:#0B0D11;
+.hpanel{position:absolute;z-index:1;top:145px;right:-52px;width:min(700px,54vw)}
+.hpanel .hf{height:470px;border:1px solid rgba(226,232,255,.13);border-radius:10px;overflow:hidden;background:#0B0D11;
   box-shadow:0 50px 110px -30px rgba(0,0,0,.95)}
 .hpanel img{width:100%;height:100%;object-fit:cover;object-position:left center}
 .hpanel .lab{margin-top:14px;padding-left:2px}
-@media (max-width:1180px){.hpanel{display:none}}
+@media (max-width:1220px){.hpanel{display:none}}
 h1{font-size:clamp(56px,8.4vw,120px);font-weight:800;letter-spacing:-.035em;line-height:.94;color:var(--grey)}
 h1 .ln{display:block}
 .sel{position:relative;display:inline-block;color:#fff}
@@ -191,10 +191,10 @@ footer .brand{color:var(--paper);font-size:16px}
   .sel .box i:nth-child(2){top:-3.5px;right:-3.5px}
   .sel .box i:nth-child(3){bottom:-3.5px;left:-3.5px}
   .sel .box i:nth-child(4){bottom:-3.5px;right:-3.5px}
-  .hero{min-height:calc(100svh - 150px);justify-content:flex-start;padding:104px var(--gutter) 26px}
-  .hero .inner{display:flex;flex-direction:column;flex:1 1 auto}
-  .hero .sub{margin-top:auto}
-  .story{height:250vh}
+  .hero{min-height:0;justify-content:flex-start;padding:100px var(--gutter) 0}
+  .hero .sub{margin-top:24px}
+  .hero .acts{margin-top:32px}
+  .story{height:250vh;margin-top:-26px}
   .story-in{justify-content:flex-start;padding-top:74px}
   .shots{aspect-ratio:390/844;width:min(310px,100%);margin:0 auto}
   .shots img.d{display:none}
@@ -383,6 +383,15 @@ document.querySelectorAll('h2[data-split], .plate, .sheet').forEach(el => io.obs
 /* header */
 const hdr = document.getElementById('hdr');
 addEventListener('scroll', () => hdr.classList.toggle('stuck', scrollY > 30), { passive:true });
+
+/* desktop hero panel sits level with the headline */
+const hpEl = document.querySelector('.hpanel'), h1El = document.querySelector('.hero h1'), heroEl = document.querySelector('.hero');
+function placePanel(){
+  if (!hpEl || getComputedStyle(hpEl).display === 'none') return;
+  const hr = heroEl.getBoundingClientRect(), a = h1El.getBoundingClientRect();
+  hpEl.style.top = Math.round(a.top - hr.top + 10) + 'px';
+}
+addEventListener('load', placePanel); addEventListener('resize', placePanel); placePanel();
 
 /* the panel: one frame, three moments */
 const shots = [...document.querySelectorAll('.shots .s')];
