@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevOrbit landing — design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* ground is ink; paper is what is printed on it */
+  --ink:#14130F;          /* ground, and type on paper */
+  --paper:#F8F5EC;        /* sheets, cards, printed panels */
+  --ink-2:#9C9484;        /* secondary text ON ink  (6.3:1) */
+  --ink-2-on-paper:#6F6858; /* secondary text on paper (5.6:1) */
+  --line:rgba(248,245,236,.22);      /* hairline on ink */
+  --line-paper:rgba(20,19,15,.16);   /* hairline on paper */
+  --stamp:#A63B28;        /* stamp / number on paper (5.6:1) */
+  --stamp-lit:#E2553C;    /* stamp / number on ink  (5.0:1) */
+  --plate:#0D0D0F;        /* behind product screenshots */
+
+  --s-4:4px; --s-8:8px; --s-12:12px; --s-16:16px; --s-24:24px;
+  --s-32:32px; --s-48:48px; --s-64:64px; --s-96:96px; --s-128:128px;
+
+  --e-settle:cubic-bezier(.19,1,.22,1);
+  --e-standard:cubic-bezier(.4,0,.2,1);
+  --d-fast:180ms; --d-base:500ms; --d-slow:1100ms;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:"Archivo",sans-serif;font-size:16.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,figure{margin:0}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1140px,calc(100% - 48px));margin:0 auto}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2)}
+.on-paper{color:var(--ink-2-on-paper)}
+
+/* page chrome */
+.top{background:var(--ink);border-bottom:1px solid var(--line);padding:64px 0 48px}
+.top h1{font-size:clamp(38px,5.2vw,76px);line-height:.95;letter-spacing:-.038em;font-weight:600;max-width:18ch}
+.top p{margin-top:24px;max-width:56ch;color:var(--ink-2)}
+section.sec{padding:64px 0;border-bottom:1px solid var(--line)}
+.sec > .wrap > .head{display:flex;align-items:baseline;gap:16px;margin-bottom:32px}
+.sec h2{font-size:clamp(22px,2.6vw,34px);letter-spacing:-.028em;font-weight:600;line-height:1.1}
+.note{color:var(--ink-2);max-width:62ch;margin-top:12px}
+
+/* font options */
+.opt{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:28px;margin-bottom:16px}
+.opt.pick{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+.opt .row{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
+.opt .tag{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2-on-paper)}
+.opt .pick-tag{color:var(--stamp);border:1px solid currentColor;padding:3px 8px;font-size:11px;letter-spacing:.14em}
+.spec{font-size:clamp(30px,4vw,56px);line-height:1;letter-spacing:-.035em;font-weight:600;margin-top:20px}
+.spec .sm{display:block;font-size:16.5px;letter-spacing:0;font-weight:400;line-height:1.55;color:var(--ink-2-on-paper);margin-top:16px;max-width:58ch}
+.f-archivo{font-family:"Archivo",sans-serif}
+.f-instrument{font-family:"Instrument Sans",sans-serif}
+.f-intertight{font-family:"Inter Tight",sans-serif}
+.f-plex{font-family:"IBM Plex Mono",monospace}
+.f-jet{font-family:"JetBrains Mono",monospace}
+
+/* scale table */
+table{width:100%;border-collapse:collapse;background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line-paper);vertical-align:top;font-size:14px}
+th{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2-on-paper);font-weight:500}
+td code{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink)}
+.sample{background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:28px;margin-top:16px}
+.sample .display{font-size:clamp(46px,6.6vw,104px);line-height:.94;letter-spacing:-.038em;font-weight:600}
+.sample .statement{font-size:clamp(26px,3.4vw,52px);line-height:1.06;letter-spacing:-.028em;font-weight:600;margin-top:20px}
+.sample .body{font-size:16.5px;line-height:1.55;margin-top:20px;max-width:56ch}
+.sample .meta{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2-on-paper);margin-top:20px}
+
+/* grid */
+.gridviz{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:16px}
+.gridviz div{height:72px;background:rgba(248,245,236,.07);border:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:24px}
+.fact{background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:18px}
+.fact b{display:block;font-size:22px;letter-spacing:-.02em;font-weight:600;margin-top:6px}
+.fact code{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-2-on-paper)}
+
+/* spacing */
+.sp{background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:24px}
+.sp-row{display:flex;align-items:center;gap:16px;padding:5px 0}
+.sp-row .bar{height:10px;background:var(--ink)}
+.sp-row .n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-2-on-paper);width:56px}
+
+/* colors */
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:14px;margin-top:8px}
+.sw div{border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.sw .chip{height:104px}
+.sw .info{padding:12px 14px}
+.sw .info b{display:block;font-weight:600;font-size:14px}
+.sw .info code{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-2-on-paper);word-break:break-word;display:block}
+.sw .info p b{display:inline;font-weight:500;color:var(--ink)}
+.sw .info p{font-size:13px;color:var(--ink-2-on-paper);margin-top:6px;line-height:1.45}
+
+/* motion */
+.motion{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:8px}
+.mcard{background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:20px}
+.mcard .dot{width:34px;height:34px;background:var(--ink);margin-top:16px}
+.mcard:hover .dot{transform:translateY(-8px)}
+.mcard .dot{transition:transform var(--d-base) var(--e-settle)}
+.mcard b{font-weight:600}
+.mcard code{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-2-on-paper);display:block;margin-top:4px}
+.rules{background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:24px;margin-top:16px}
+.rules li{margin:8px 0;color:var(--ink-2-on-paper)}
+.rules li b{color:var(--ink)}
+
+/* components */
+.comp{background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:28px;margin-bottom:16px}
+.comp .label{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2-on-paper);margin-bottom:20px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:14px;padding:15px 20px 15px 24px;background:var(--ink);color:var(--paper);font-size:16px;border-radius:1px;overflow:hidden;border:1px solid var(--ink);cursor:pointer}
+.btn .flip{position:relative;display:block;overflow:hidden;height:1.55em;line-height:1.55em}
+.btn .flip i{display:block;font-style:normal;transition:transform var(--d-base) var(--e-settle)}
+.btn .flip i:last-child{position:absolute;top:100%;left:0}
+.btn:hover .flip i{transform:translateY(-100%)}
+.btn .arw{position:relative;width:1.05em;height:1.55em;overflow:hidden}
+.btn .arw b{position:absolute;inset:0;display:flex;align-items:center;transition:transform var(--d-base) var(--e-settle)}
+.btn .arw b:last-child{transform:translateX(-135%)}
+.btn:hover .arw b:first-child{transform:translateX(135%)}
+.btn:hover .arw b:last-child{transform:translateX(0)}
+.btn.sec{background:transparent;color:var(--ink)}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.link{display:inline-block;border-bottom:1px solid var(--line-paper);padding-bottom:2px;transition:border-color var(--d-fast) var(--e-standard)}
+.link:hover{border-color:var(--ink)}
+.states{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.navdemo{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);padding:14px 18px;background:var(--ink);color:var(--paper)}
+.navdemo nav{display:flex;gap:24px;font-size:15px;color:var(--ink-2)}
+.carddemo{border:1px solid var(--line-paper);padding:20px;max-width:340px;background:var(--paper);color:var(--ink)}
+.carddemo .mono{margin-bottom:8px;color:var(--ink-2-on-paper)}
+.bleeddemo{margin-top:16px;border:1px solid var(--line);background:var(--plate);color:var(--paper);padding:56px 24px;text-align:center}
+.bleeddemo .mono{color:rgba(255,255,255,.6)}
+.sec-head{border-top:1px solid var(--line-paper);padding-top:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.footdemo{border:1px solid var(--line);padding:24px;background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (max-width:820px){
+  .gridviz{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="mono">DevOrbit · landing design system · v1 · 01 Jan 2027</div>
+    <h1 style="margin-top:24px">Design system</h1>
+    <p>Black ground, paper only where something is printed, one red. Two typefaces, four sizes, one grid, eight colour values, two easings, six components. Nothing goes on the page that is not in here.</p>
+  </div>
+</header>
+
+<!-- 1 · TYPEFACES -->
+<section class="sec">
+  <div class="wrap">
+    <div class="head"><span class="mono">§ 01</span><h2>Typefaces</h2></div>
+    <p class="note">Three real options, same sentence, same size. Recommended: <b>A</b> — one grotesk across display and text keeps the page consistent, and its tight, slightly squared forms hold up at 100px without looking like a system font. Mono is only for record metadata (labels, dates, captions).</p>
+
+    <div class="opt pick">
+      <div class="row"><span class="tag">A · Archivo 400/600 + IBM Plex Mono</span><span class="pick-tag">recommended</span></div>
+      <div class="spec f-archivo">Every code review, ticket to signature.<span class="sm f-archivo">Requests move through six statuses your team sets. The delivery record is what the client keeps. — <span class="f-plex" style="font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:#6F6858">REQ-1003 · DELIVERED · 01 JAN 2027</span></span></div>
+    </div>
+
+    <div class="opt">
+      <div class="row"><span class="tag">B · Instrument Sans 400/600 + IBM Plex Mono</span></div>
+      <div class="spec f-instrument">Every code review, ticket to signature.<span class="sm f-instrument">Requests move through six statuses your team sets. The delivery record is what the client keeps. — <span class="f-plex" style="font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:#6F6858">REQ-1003 · DELIVERED · 01 JAN 2027</span></span></div>
+    </div>
+
+    <div class="opt">
+      <div class="row"><span class="tag">C · Inter Tight 400/600 + JetBrains Mono</span></div>
+      <div class="spec f-intertight">Every code review, ticket to signature.<span class="sm f-intertight">Requests move through six statuses your team sets. The delivery record is what the client keeps. — <span class="f-jet" style="font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:#6F6858">REQ-1003 · DELIVERED · 01 JAN 2027</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · SCALE -->
+<section class="sec">
+  <div class="wrap">
+    <div class="head"><span class="mono">§ 02</span><h2>Type scale — four sizes</h2></div>
+    <p class="note">Four sizes are used on the landing. Nothing else. Weight is 600 for display and statement, 400 for body, 500 for meta.</p>
+    <table>
+      <tr><th>Token</th><th>Size</th><th>Line height</th><th>Tracking</th><th>Use</th></tr>
+      <tr><td><code>display</code></td><td><code>clamp(46px, 6.6vw, 104px)</code></td><td>0.94</td><td>−0.038em</td><td>the masthead line, once per page</td></tr>
+      <tr><td><code>statement</code></td><td><code>clamp(26px, 3.4vw, 52px)</code></td><td>1.06</td><td>−0.028em</td><td>one sentence per section</td></tr>
+      <tr><td><code>body</code></td><td><code>16.5px</code></td><td>1.55</td><td>0</td><td>everything you read in a paragraph</td></tr>
+      <tr><td><code>meta</code></td><td><code>11.5px</code> mono</td><td>1.4</td><td>+0.13em</td><td>labels, dates, captions — uppercase</td></tr>
+    </table>
+    <div class="sample">
+      <div class="display">Every code review, ticket to signature.</div>
+      <div class="statement">A status says where it stands. The record says what shipped.</div>
+      <div class="body">Owner, due date, the pinned version, every round of changes, and who signed off — printed once, on one page the client can open without an account.</div>
+      <div class="meta">REQ-1003 · MERIDIAN STUDIO · DELIVERED 19 DEC</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · GRID -->
+<section class="sec">
+  <div class="wrap">
+    <div class="head"><span class="mono">§ 03</span><h2>Grid &amp; spacing</h2></div>
+    <p class="note">One 12-column grid inside a single sheet. The sheet is the page: everything lives on it, so there is no full-width band to break the rhythm.</p>
+    <div class="gridviz">
+      <div></div><div></div><div></div><div></div><div></div><div></div>
+      <div></div><div></div><div></div><div></div><div></div><div></div>
+    </div>
+    <div class="facts">
+      <div class="fact"><span class="mono">Sheet max width</span><b>1140px</b><code>min(1140px, 100% − 2×gutter)</code></div>
+      <div class="fact"><span class="mono">Columns / gutter</span><b>12 / 24px</b><code>16px below 820px</code></div>
+      <div class="fact"><span class="mono">Outer gutter</span><b>18–64px</b><code>clamp(18px, 4.5vw, 64px)</code></div>
+      <div class="fact"><span class="mono">Section padding</span><b>64–92px</b><code>clamp(44px, 8vh, 92px)</code></div>
+    </div>
+    <div class="sp" style="margin-top:16px">
+      <div class="sp-row"><span class="n">4</span><span class="bar" style="width:4px"></span></div>
+      <div class="sp-row"><span class="n">8</span><span class="bar" style="width:8px"></span></div>
+      <div class="sp-row"><span class="n">12</span><span class="bar" style="width:12px"></span></div>
+      <div class="sp-row"><span class="n">16</span><span class="bar" style="width:16px"></span></div>
+      <div class="sp-row"><span class="n">24</span><span class="bar" style="width:24px"></span></div>
+      <div class="sp-row"><span class="n">32</span><span class="bar" style="width:32px"></span></div>
+      <div class="sp-row"><span class="n">48</span><span class="bar" style="width:48px"></span></div>
+      <div class="sp-row"><span class="n">64</span><span class="bar" style="width:64px"></span></div>
+      <div class="sp-row"><span class="n">96</span><span class="bar" style="width:96px"></span></div>
+      <div class="sp-row"><span class="n">128</span><span class="bar" style="width:128px"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · COLOUR -->
+<section class="sec">
+  <div class="wrap">
+    <div class="head"><span class="mono">§ 04</span><h2>Colour — black is the ground</h2></div>
+    <p class="note">The page is ink. Cream is what gets printed on it: the sheet, the cards, the plates. One red for the stamp and the rework number. Every value below is measured against the surface it actually sits on.</p>
+    <div class="sw">
+      <div><div class="chip" style="background:#14130F;border-bottom:1px solid rgba(248,245,236,.22)"></div><div class="info"><b>Ink</b><code>#14130F</code><p>The page ground. Text on paper. <b style="font-weight:500">17.3:1</b> with paper.</p></div></div>
+      <div><div class="chip" style="background:#F8F5EC"></div><div class="info"><b>Paper</b><code>#F8F5EC</code><p>Sheets, cards, printed panels. The only large light surface on the page.</p></div></div>
+      <div><div class="chip" style="background:#9C9484"></div><div class="info"><b>Ink 2</b><code>#9C9484</code><p>Secondary text on ink: captions, notes, nav. <b style="font-weight:500">6.3:1</b> on ink.</p></div></div>
+      <div><div class="chip" style="background:#6F6858"></div><div class="info"><b>Ink 2 on paper</b><code>#6F6858</code><p>Secondary text on paper. <b style="font-weight:500">5.6:1</b>. Same role, different ground.</p></div></div>
+      <div><div class="chip" style="background:rgba(248,245,236,.22)"></div><div class="info"><b>Line</b><code>rgba(248,245,236,.22)</code><p>1px hairline on ink; <code>rgba(20,19,15,.16)</code> on paper. Never thicker than 1px.</p></div></div>
+      <div><div class="chip" style="background:#A63B28"></div><div class="info"><b>Stamp</b><code>#A63B28</code><p>On paper: the stamp and the rework number. <b style="font-weight:500">5.6:1</b>.</p></div></div>
+      <div><div class="chip" style="background:#E2553C"></div><div class="info"><b>Stamp lit</b><code>#E2553C</code><p>The same red on ink. <b style="font-weight:500">5.0:1</b>. Use this one on black, never the dark red.</p></div></div>
+      <div><div class="chip" style="background:#0D0D0F;border-bottom:1px solid rgba(248,245,236,.22)"></div><div class="info"><b>Plate</b><code>#0D0D0F</code><p>Behind product screenshots. The dark app sits on it naturally — no frame needed.</p></div></div>
+    </div>
+    <div class="rules" style="margin-top:16px">
+      <ul>
+        <li><b>Ground is always ink.</b> No cream page background anywhere.</li>
+        <li><b>Paper is earned.</b> A surface is cream only if something is printed on it: the sheet, a card, a plate caption, a form.</li>
+        <li><b>Red appears twice per page at most:</b> the delivered stamp and the rework number. Never as body text, never as a button fill.</li>
+        <li><b>Screenshots are not framed in cream.</b> They sit on plate black and read as the product itself.</li>
+        <li><b>Checked:</b> paper 17.3:1, ink-2 6.3:1, ink-2 on paper 5.6:1, stamp 5.6:1, stamp lit 5.0:1 — all pass for their size and weight.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · MOTION -->
+<section class="sec">
+  <div class="wrap">
+    <div class="head"><span class="mono">§ 05</span><h2>Motion</h2></div>
+    <p class="note">Two easings, three durations, one rule: the page is a sheet of paper, so things settle rather than bounce.</p>
+    <div class="motion">
+      <div class="mcard"><span class="mono">settle</span><code>cubic-bezier(.19,1,.22,1)</code><div class="dot"></div><code style="margin-top:12px">everything that moves</code></div>
+      <div class="mcard"><span class="mono">standard</span><code>cubic-bezier(.4,0,.2,1)</code><div class="dot" style="transition-timing-function:cubic-bezier(.4,0,.2,1)"></div><code style="margin-top:12px">colour, opacity, hairlines</code></div>
+      <div class="mcard"><span class="mono">fast · 180ms</span><code>hover, link underline</code><div class="dot" style="transition-duration:180ms"></div></div>
+      <div class="mcard"><span class="mono">base · 500ms</span><code>button label flip, reveals</code><div class="dot" style="transition-duration:500ms"></div></div>
+      <div class="mcard"><span class="mono">slow · 1100ms</span><code>type unmasking, sheet crease</code><div class="dot" style="transition-duration:1100ms"></div></div>
+    </div>
+    <div class="rules">
+      <ul>
+        <li><b>Moves:</b> the crease that follows the scroll, type lines unmasking upward, plates fading up 22px, the rework number counting once, button label and arrow swapping.</li>
+        <li><b>Does not move:</b> the sheet itself, section rules, nav position, any image inside its plate. No parallax on screenshots — printed things do not float.</li>
+        <li><b>Never:</b> tilt, skew, horizontal scroll, loops, marquees, anything over 1100ms.</li>
+        <li><b>One motion per screen.</b> If a section has a reveal, it does not also have a counter.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · COMPONENTS -->
+<section class="sec" style="border-bottom:none">
+  <div class="wrap">
+    <div class="head"><span class="mono">§ 06</span><h2>Components</h2></div>
+
+    <div class="comp">
+      <div class="label">Button — primary / secondary / link, and states</div>
+      <div class="states">
+        <a class="btn" href="#"><span class="flip"><i>Start free</i><i aria-hidden="true">Start free</i></span><span class="arw"><b>↗</b><b aria-hidden="true">↗</b></span></a>
+        <a class="btn sec" href="#"><span class="flip"><i>See the record</i><i aria-hidden="true">See the record</i></span><span class="arw"><b>↗</b><b aria-hidden="true">↗</b></span></a>
+        <a class="link" href="#">Read the record</a>
+        <button class="btn" disabled><span class="flip"><i>Start free</i><i>Start free</i></span><span class="arw"><b>↗</b><b>↗</b></span></button>
+      </div>
+      <p class="note" style="margin-top:18px">Square corners, 1px border, 15/24px padding. On hover the label rolls up and the arrow leaves right and re-enters from the left. 500ms, settle.</p>
+    </div>
+
+    <div class="comp">
+      <div class="label">Nav — logo and links only, morphs to a solid bar on scroll</div>
+      <div class="navdemo">
+        <span style="font-weight:600">DevOrbit <span class="mono" style="text-transform:none;letter-spacing:.02em">the delivery record</span></span>
+        <nav><a href="#">Record</a><a href="#">Board</a><a href="#">Terms</a></nav>
+      </div>
+      <p class="note" style="margin-top:18px">No button in the nav. After 30px of scroll it gains a hairline and a blurred ground; links get a 1px underline that draws left to right.</p>
+    </div>
+
+    <div class="comp">
+      <div class="label">Card — paper, hairline, no shadow</div>
+      <div class="carddemo">
+        <div class="mono">Figure 1</div>
+        <div style="font-weight:600;font-size:20px;letter-spacing:-.02em">The record the client opens</div>
+        <p class="note" style="margin-top:8px;font-size:14px">Owner, due date, pinned version, approvers. No account needed.</p>
+      </div>
+    </div>
+
+    <div class="comp">
+      <div class="label">Full-bleed block — a plate printed across the sheet</div>
+      <div class="bleeddemo"><span class="mono">product screenshot on plate #0D0D0F</span></div>
+      <p class="note" style="margin-top:18px">Runs edge to edge of the sheet with a 1px hairline frame and a mono caption inside the bottom edge. The image never tilts and never parallaxes.</p>
+    </div>
+
+    <div class="comp">
+      <div class="label">Section header — number, rule, statement</div>
+      <div class="sec-head"><span class="mono">§ 02 · Figure 1</span><span class="mono">REQ-1003</span></div>
+      <p class="note" style="margin-top:18px">A hairline on top, a mono label on both ends, then one statement sentence. The number sits in the left margin of the grid.</p>
+    </div>
+
+    <div class="comp" style="margin-bottom:0">
+      <div class="label">Footer — the signature block</div>
+      <div class="footdemo"><span class="mono">Issued by DevOrbit · Mansoura, Egypt</span><span class="mono">© 2027 · Record ends</span></div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
