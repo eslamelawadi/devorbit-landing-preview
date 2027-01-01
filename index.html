@@ -93,7 +93,13 @@ body.on .hero .w,.in .w{opacity:1;transform:none}
 /* ---------- hero ---------- */
 .hero{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
   padding:clamp(110px,15vh,170px) var(--gutter) clamp(40px,7vh,80px)}
-.hero .inner{max-width:1500px}
+.hero .inner{position:relative;z-index:2;max-width:1500px}
+.hpanel{position:absolute;z-index:1;top:50%;right:-52px;transform:translateY(-50%);width:min(640px,42vw)}
+.hpanel .hf{height:460px;border:1px solid rgba(226,232,255,.13);border-radius:10px;overflow:hidden;background:#0B0D11;
+  box-shadow:0 50px 110px -30px rgba(0,0,0,.95)}
+.hpanel img{width:100%;height:100%;object-fit:cover;object-position:left center}
+.hpanel .lab{margin-top:14px;padding-left:2px}
+@media (max-width:1180px){.hpanel{display:none}}
 h1{font-size:clamp(56px,8.4vw,120px);font-weight:800;letter-spacing:-.035em;line-height:.94;color:var(--grey)}
 h1 .ln{display:block}
 .sel{position:relative;display:inline-block;color:#fff}
@@ -185,7 +191,11 @@ footer .brand{color:var(--paper);font-size:16px}
   .sel .box i:nth-child(2){top:-3.5px;right:-3.5px}
   .sel .box i:nth-child(3){bottom:-3.5px;left:-3.5px}
   .sel .box i:nth-child(4){bottom:-3.5px;right:-3.5px}
+  .hero{min-height:calc(100svh - 150px);justify-content:flex-start;padding:104px var(--gutter) 26px}
+  .hero .inner{display:flex;flex-direction:column;flex:1 1 auto}
+  .hero .sub{margin-top:auto}
   .story{height:250vh}
+  .story-in{justify-content:flex-start;padding-top:74px}
   .shots{aspect-ratio:390/844;width:min(310px,100%);margin:0 auto}
   .shots img.d{display:none}
   .shots img.m{display:block}
@@ -238,6 +248,10 @@ footer .brand{color:var(--paper);font-size:16px}
       <a class="btn" href="#terms">Start free <span class="arw">↗</span></a>
       <a class="tlink" href="#record">See the record</a>
     </div>
+  </div>
+  <div class="hpanel" aria-hidden="true">
+    <div class="hf"><img src="img/st0-d.png" alt=""></div>
+    <div class="lab mono"><b>Acme Web</b><span class="dot"></span><span>8 open · 5 delivered</span></div>
   </div>
 </section>
 
